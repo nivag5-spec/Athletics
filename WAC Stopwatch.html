@@ -26,7 +26,16 @@
             -webkit-user-select: none;
             user-select: none;
         }
+        body.pseudo-fullscreen,
+        body:fullscreen {
+            width: 100vw;
+            min-height: 100vh;
+            padding: 16px 12px;
+            box-sizing: border-box;
+            justify-content: flex-start;
+        }
         .stopwatch-case {
+            position: relative;
             background-color: rgb(105, 45, 65);
             width: 100%;
             max-width: 380px;
@@ -37,6 +46,42 @@
             box-sizing: border-box;
             margin-bottom: 20px;
         }
+        .max-toggle-btn {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background-color: rgba(17, 17, 17, 0.45);
+            color: #ecf0f1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+        }
+        .max-toggle-btn:hover {
+            background-color: rgba(17, 17, 17, 0.72);
+            color: var(--seiko-yellow);
+        }
+        .max-toggle-btn.active-max {
+            background-color: var(--seiko-yellow);
+            border-color: var(--seiko-yellow);
+            color: #111;
+        }
+        .max-toggle-btn svg {
+            width: 16px;
+            height: 16px;
+            display: block;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
         .brand {
             text-align: center;
             font-weight: bold;
@@ -45,6 +90,7 @@
             color: #ecf0f1;
             margin-bottom: 2px;
             text-transform: uppercase;
+            padding: 0 28px;
         }
         .model {
             text-align: center;
@@ -185,6 +231,11 @@
 <body>
 
     <div class="stopwatch-case">
+        <button type="button" class="max-toggle-btn" id="max-toggle-btn" title="Full screen" aria-label="Full screen">
+            <svg id="max-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+            </svg>
+        </button>
         <div class="brand">Wodonga Athletics</div>
         <div class="model" id="sub-header-text">LOADING...</div>
 
@@ -260,6 +311,9 @@
 
         let audioCtx = null;
 
+        const EXPAND_ICON_PATH = `<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />`;
+        const COLLAPSE_ICON_PATH = `<path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" />`;
+
         const lcdTime = document.getElementById('lcd-time');
         const lcdSplitCount = document.getElementById('lcd-split-count');
         const lcdPrevSplit = document.getElementById('lcd-prev-split');
@@ -272,6 +326,52 @@
         const rollWindow = document.getElementById('roll-window');
         const csvBtn = document.getElementById('csv-btn');
         const printTimestampSpan = document.getElementById('print-timestamp');
+        const maxToggleBtn = document.getElementById('max-toggle-btn');
+        const maxToggleIcon = document.getElementById('max-toggle-icon');
+
+        function isExpandedMax() {
+            return Boolean(document.fullscreenElement) || document.body.classList.contains('pseudo-fullscreen');
+        }
+
+        function updateMaxToggleUI() {
+            const expanded = isExpandedMax();
+            const label = expanded ? 'Exit full screen' : 'Full screen';
+            maxToggleIcon.innerHTML = expanded ? COLLAPSE_ICON_PATH : EXPAND_ICON_PATH;
+            maxToggleBtn.title = label;
+            maxToggleBtn.setAttribute('aria-label', label);
+            maxToggleBtn.classList.toggle('active-max', expanded);
+        }
+
+        function toggleMaxScreen() {
+            if (isExpandedMax()) {
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    document.exitFullscreen().catch(() => {});
+                }
+                document.body.classList.remove('pseudo-fullscreen');
+                updateMaxToggleUI();
+            } else {
+                const target = document.documentElement;
+                if (target.requestFullscreen) {
+                    target.requestFullscreen().then(() => {
+                        updateMaxToggleUI();
+                    }).catch(() => {
+                        document.body.classList.add('pseudo-fullscreen');
+                        updateMaxToggleUI();
+                    });
+                } else {
+                    document.body.classList.add('pseudo-fullscreen');
+                    updateMaxToggleUI();
+                }
+            }
+        }
+
+        maxToggleBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            triggerHapticFeedback(40);
+            toggleMaxScreen();
+        });
+
+        document.addEventListener('fullscreenchange', updateMaxToggleUI);
 
         // ==========================================
         // PERSISTENCE ENGINE (LOCAL STORAGE)
@@ -411,7 +511,6 @@
                 const gainNode = audioCtx.createGain();
 
                 osc1.connect(gainNode);
-                osc2.connect(gainNode);
                 gainNode.connect(audioCtx.destination);
 
                 osc1.type = 'triangle'; 
@@ -682,6 +781,7 @@
         updateLiveClock();
         liveClockInterval = setInterval(updateLiveClock, 1000);
         loadState();
+        updateMaxToggleUI();
     </script>
 </body>
 </html>

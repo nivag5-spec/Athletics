@@ -35,14 +35,23 @@
 
         body {
             padding: 4px 6px;
-            max-width: 950px;
+            max-width: 980px;
             width: 100%;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
             gap: 4px;
-            font-size: calc(0.9rem + 2pt);
+            font-size: calc(1.02rem + 2pt);
             box-sizing: border-box;
+        }
+
+        /* Fallback / Fullscreen mode styling */
+        body.pseudo-fullscreen,
+        body:fullscreen {
+            max-width: none;
+            width: 100vw;
+            min-height: 100vh;
+            padding: 6px 8px;
         }
 
         /* Top Header Row holding Left and Right containers */
@@ -60,26 +69,28 @@
             background-color: var(--card-bg);
             border: 1px solid var(--card-border);
             border-radius: 5px;
-            padding: 4px 8px;
+            padding: 3px 7px;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
             box-sizing: border-box;
             display: flex;
             align-items: center;
         }
 
-        /* Left Header Box: Title & Setup Bar */
+        /* Left Header Box: Compact Title & Setup Bar */
         .header-left {
-            flex: 1;
+            flex: 0 1 auto;
+            max-width: 310px;
             flex-direction: column;
             justify-content: center;
             align-items: flex-start;
-            gap: 2px;
+            gap: 1px;
             min-width: 0;
         }
 
         h1 {
-            font-size: calc(0.85rem + 3pt);
+            font-size: calc(0.82rem + 2.5pt);
             font-weight: 800;
+            line-height: 1.1;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -99,9 +110,9 @@
             border: 1px solid #475569;
             border-radius: 4px;
             color: white;
-            font-size: calc(0.55rem + 3pt);
+            font-size: calc(0.64rem + 2.5pt);
             font-weight: 600;
-            padding: 2px 4px;
+            padding: 1px 4px;
             cursor: pointer;
         }
 
@@ -117,14 +128,14 @@
         }
 
         .custom-distance-input {
-            width: 72px;
+            width: 76px;
             background: #0f172a;
             border: 1px solid #475569;
             border-radius: 4px;
             color: white;
-            font-size: calc(0.55rem + 3pt);
+            font-size: calc(0.64rem + 2.5pt);
             font-weight: 600;
-            padding: 2px 5px;
+            padding: 1px 5px;
             font-variant-numeric: tabular-nums;
         }
 
@@ -135,59 +146,63 @@
 
         .custom-laps-badge {
             color: var(--text-muted);
-            font-size: calc(0.5rem + 2pt);
+            font-size: calc(0.58rem + 2pt);
             font-weight: 600;
             white-space: nowrap;
         }
 
-        /* Right Header Box: Time & Start/Stop/Reset Actions */
+        /* Right Header Box: Time & Start/Stop/Reset/Max Actions */
         .header-right {
+            flex: 1;
             justify-content: flex-end;
             align-items: center;
             gap: 6px;
-            flex-shrink: 0;
+            min-width: 0;
         }
 
         .master-clock-box {
             background: rgba(15, 23, 42, 0.7);
             border-radius: 4px;
-            padding: 3px 6px;
+            padding: 3px 7px;
             text-align: center;
         }
 
         .master-clock-label {
             color: var(--text-muted);
-            font-size: calc(0.35rem + 2pt);
+            font-size: calc(0.45rem + 2pt);
             text-transform: uppercase;
             letter-spacing: 0.05em;
         }
 
         .master-clock-time {
-            font-size: calc(1rem + 3pt);
+            font-size: calc(1.12rem + 3pt);
             font-weight: 800;
             font-variant-numeric: tabular-nums;
             color: var(--accent);
-            line-height: 1;
+            line-height: 1.05;
         }
 
         .master-actions {
             display: flex;
-            flex-direction: column;
-            gap: 2px;
+            flex-direction: row;
+            align-items: center;
+            gap: 4px;
             width: auto;
         }
 
         .btn {
             border: none;
-            padding: 6px 8px;
+            padding: 6px 9px;
             border-radius: 4px;
-            font-size: calc(0.55rem + 3pt);
+            font-size: calc(0.64rem + 2.5pt);
             font-weight: 700;
             cursor: pointer;
             text-transform: uppercase;
             text-align: center;
             width: auto;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             white-space: nowrap;
         }
 
@@ -199,6 +214,32 @@
 
         .btn-reset { background-color: var(--danger); color: white; display: none; }
         .btn-reset:hover { background-color: #dc2626; }
+
+        .btn-max {
+            background-color: #334155;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            padding: 6px 7px;
+        }
+        .btn-max:hover {
+            background-color: #475569;
+        }
+        .btn-max.active-max {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: #064e3b;
+        }
+
+        .btn-max svg {
+            width: 18px;
+            height: 18px;
+            display: block;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
 
         /* Athletes List Container */
         .athletes-list {
@@ -216,7 +257,7 @@
             border-radius: 5px;
             padding: 4px 6px;
             display: grid;
-            grid-template-columns: 140px 1fr 82px;
+            grid-template-columns: 152px 1fr 92px;
             gap: 6px;
             width: 100%;
             box-sizing: border-box;
@@ -225,7 +266,7 @@
 
         @media (max-width: 650px) {
             .athlete-card {
-                grid-template-columns: 130px 1fr 78px;
+                grid-template-columns: 138px 1fr 86px;
                 gap: 4px;
             }
         }
@@ -279,8 +320,8 @@
             background: #ffffff;
             border: 1px solid #cbd5e1;
             border-radius: 3px;
-            min-width: 68px;
-            max-width: 68px;
+            min-width: 76px;
+            max-width: 76px;
             display: flex;
             flex-direction: column;
             text-align: center;
@@ -305,7 +346,7 @@
         .lap-col-header {
             background: #f1f5f9;
             color: #475569;
-            font-size: calc(0.65rem + 3pt);
+            font-size: calc(0.75rem + 2.5pt);
             font-weight: 800;
             text-transform: uppercase;
             padding: 2px 0;
@@ -316,7 +357,7 @@
         .summary-col .lap-col-header {
             background: #d1fae5;
             color: #065f46;
-            font-size: calc(0.45rem + 2pt);
+            font-size: calc(0.55rem + 2pt);
             padding: 3px 0;
             border-bottom-color: #a7f3d0;
         }
@@ -344,34 +385,34 @@
         .lap-cell-time {
             color: #0f172a;
             font-weight: 700;
-            font-size: calc(0.65rem + 3pt);
+            font-size: calc(0.75rem + 2.5pt);
             white-space: nowrap;
-            line-height: 1.1;
+            line-height: 1.15;
         }
 
         .lap-cell-pace {
             color: #047857;
             font-weight: 800;
-            font-size: calc(0.55rem + 3pt);
+            font-size: calc(0.65rem + 2.5pt);
             white-space: nowrap;
             border-top: 1px dashed #cbd5e1;
             padding-top: 2px;
-            line-height: 1.1;
+            line-height: 1.15;
         }
 
         .summary-col .lap-cell-pace {
-            font-size: calc(0.55rem + 3pt);
+            font-size: calc(0.65rem + 2.5pt);
             border-top-color: #a7f3d0;
             padding-top: 1px;
         }
 
         .summary-unit {
-            font-size: calc(0.55rem + 3pt);
+            font-size: calc(0.62rem + 2pt);
             font-weight: 700;
             color: #065f46;
-            opacity: 0.8;
+            opacity: 0.85;
             text-transform: lowercase;
-            line-height: 1;
+            line-height: 1.05;
         }
 
         .lap-cell-empty {
@@ -379,12 +420,12 @@
             opacity: 0.7;
             text-align: center;
             padding: 6px 0;
-            font-size: calc(0.55rem + 3pt);
+            font-size: calc(0.65rem + 2.5pt);
         }
 
         .athlete-number {
             color: var(--accent);
-            font-size: calc(0.65rem + 3pt);
+            font-size: calc(0.75rem + 2.5pt);
             font-weight: 800;
             padding-right: 4px;
             user-select: none;
@@ -396,7 +437,7 @@
             border: none;
             border-bottom: 1px solid #475569;
             color: white;
-            font-size: calc(0.65rem + 3pt);
+            font-size: calc(0.75rem + 2.5pt);
             font-weight: 700;
             padding: 1px;
             width: 100%;
@@ -414,7 +455,7 @@
             flex-direction: column;
             gap: 3px;
             width: 100%;
-            max-width: 140px;
+            max-width: 150px;
         }
 
         /* Lap Button */
@@ -422,7 +463,7 @@
             background-color: #334155;
             color: white;
             border: none;
-            padding: 8px 2px;
+            padding: 8px 3px;
             border-radius: 3px;
             font-weight: 800;
             cursor: pointer;
@@ -434,7 +475,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 48px;
+            min-height: 50px;
             white-space: nowrap;
             transition: background 0.1s;
         }
@@ -447,13 +488,13 @@
         }
 
         .lap-btn span:first-child {
-            font-size: calc(0.40rem + 2pt);
+            font-size: calc(0.48rem + 2pt);
             opacity: 0.85;
             letter-spacing: 0.03em;
         }
 
         .lap-btn span:last-child {
-            font-size: calc(0.62rem + 3pt);
+            font-size: calc(0.72rem + 2.5pt);
         }
 
         .lap-btn:active { transform: scale(0.98); }
@@ -481,11 +522,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: calc(0.45rem + 2pt);
+            font-size: calc(0.55rem + 2pt);
             color: var(--text-muted);
             padding-top: 1px;
             width: 100%;
-            max-width: 140px;
+            max-width: 150px;
         }
 
         .sub-links {
@@ -499,7 +540,7 @@
             border: none;
             color: var(--text-muted);
             cursor: pointer;
-            font-size: calc(0.45rem + 2pt);
+            font-size: calc(0.55rem + 2pt);
             font-weight: 600;
         }
         .sub-link-btn:hover { color: white; }
@@ -513,16 +554,16 @@
             padding: 4px 6px;
             margin-top: 2px;
             color: var(--text-muted);
-            font-size: calc(0.45rem + 2pt);
+            font-size: calc(0.55rem + 2pt);
         }
 
         .btn-export {
             background-color: #334155;
             color: #f8fafc;
             border: 1px solid #475569;
-            padding: 4px 10px;
+            padding: 5px 11px;
             border-radius: 4px;
-            font-size: calc(0.45rem + 2pt);
+            font-size: calc(0.55rem + 2pt);
             font-weight: 700;
             cursor: pointer;
             text-transform: uppercase;
@@ -540,13 +581,74 @@
             opacity: 0.4;
             cursor: not-allowed;
         }
+
+        /* Custom Confirmation Modal (avoids browser URL line on confirm() popups) */
+        .confirm-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.78);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 16px;
+        }
+
+        .confirm-backdrop.open {
+            display: flex;
+        }
+
+        .confirm-modal {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 16px 18px;
+            max-width: 340px;
+            width: 100%;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            text-align: center;
+        }
+
+        .confirm-message {
+            font-size: calc(0.95rem + 2pt);
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .confirm-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-confirm-cancel {
+            background: #334155;
+            color: #f8fafc;
+            border: 1px solid #475569;
+        }
+
+        .btn-confirm-cancel:hover {
+            background: #475569;
+        }
+
+        .btn-confirm-ok {
+            background: var(--danger);
+            color: #ffffff;
+        }
+
+        .btn-confirm-ok:hover {
+            background: #dc2626;
+        }
     </style>
 </head>
 <body>
 
     <!-- Top Header Row with Two Distinct Containers -->
     <div class="top-header-row">
-        <!-- Container 1: App Name & Setup Bar (Left) -->
+        <!-- Container 1: Compact App Name & Setup Bar (Left) -->
         <div class="header-box header-left">
             <h1>WAC Lap Counter</h1>
             <div class="setup-bar" id="setup-bar">
@@ -566,7 +668,7 @@
             </div>
         </div>
 
-        <!-- Container 2: Time & Start Button (Right) -->
+        <!-- Container 2: Time & Start/Stop/Reset/Max Actions (Right) -->
         <div class="header-box header-right">
             <div class="master-clock-box">
                 <div class="master-clock-label">Race Time</div>
@@ -577,6 +679,11 @@
                 <button type="button" class="btn btn-start" id="master-start-btn" onclick="triggerHaptic(); startRace()">START</button>
                 <button type="button" class="btn btn-stop" id="master-stop-btn" onclick="triggerHaptic(); promptStopRace()">STOP</button>
                 <button type="button" class="btn btn-reset" id="master-reset-btn" onclick="triggerHaptic(); resetRace()">RESET</button>
+                <button type="button" class="btn btn-max" id="max-screen-btn" onclick="triggerHaptic(); toggleMaxScreen()" title="Full screen" aria-label="Full screen">
+                    <svg id="max-screen-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+                    </svg>
+                </button>
             </div>
         </div>
     </div>
@@ -590,6 +697,17 @@
         <button type="button" class="btn-export" id="export-csv-btn" onclick="triggerHaptic(); exportToCSV()" disabled>Export CSV</button>
     </footer>
 
+    <!-- Clean In-App Confirmation Modal -->
+    <div class="confirm-backdrop" id="confirm-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-message">
+        <div class="confirm-modal">
+            <div class="confirm-message" id="confirm-message">Confirm action?</div>
+            <div class="confirm-actions">
+                <button type="button" class="btn btn-confirm-cancel" id="confirm-cancel-btn">Cancel</button>
+                <button type="button" class="btn btn-confirm-ok" id="confirm-ok-btn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         let athletes = [];
         const maxAthletes = 5;
@@ -601,14 +719,82 @@
         let masterElapsedTime = 0;
         let masterInterval = null;
         let raceStartTimestamp = null; // Stores actual Date.now() when START was clicked
+        let pendingConfirmCallback = null;
 
         const initialNames = ["Name", "Name", "Name", "Name", "Name"];
+
+        const EXPAND_ICON_PATH = `<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />`;
+        const COLLAPSE_ICON_PATH = `<path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" />`;
 
         function triggerHaptic() {
             if (navigator.vibrate) {
                 navigator.vibrate(40);
             }
         }
+
+        function showCustomConfirm(message, onConfirm) {
+            pendingConfirmCallback = onConfirm;
+            document.getElementById('confirm-message').textContent = message;
+            document.getElementById('confirm-backdrop').classList.add('open');
+        }
+
+        function closeCustomConfirm(confirmed) {
+            const cb = pendingConfirmCallback;
+            pendingConfirmCallback = null;
+            document.getElementById('confirm-backdrop').classList.remove('open');
+            if (confirmed && typeof cb === 'function') {
+                cb();
+            }
+        }
+
+        document.getElementById('confirm-cancel-btn').addEventListener('click', () => closeCustomConfirm(false));
+        document.getElementById('confirm-ok-btn').addEventListener('click', () => closeCustomConfirm(true));
+        document.getElementById('confirm-backdrop').addEventListener('click', (e) => {
+            if (e.target.id === 'confirm-backdrop') {
+                closeCustomConfirm(false);
+            }
+        });
+
+        function isExpandedMax() {
+            return Boolean(document.fullscreenElement) || document.body.classList.contains('pseudo-fullscreen');
+        }
+
+        function updateMaxButtonUI() {
+            const btn = document.getElementById('max-screen-btn');
+            const icon = document.getElementById('max-screen-icon');
+            if (!btn || !icon) return;
+            const expanded = isExpandedMax();
+            const label = expanded ? 'Exit full screen' : 'Full screen';
+            icon.innerHTML = expanded ? COLLAPSE_ICON_PATH : EXPAND_ICON_PATH;
+            btn.title = label;
+            btn.setAttribute('aria-label', label);
+            btn.classList.toggle('active-max', expanded);
+        }
+
+        function toggleMaxScreen() {
+            if (isExpandedMax()) {
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    document.exitFullscreen().catch(() => {});
+                }
+                document.body.classList.remove('pseudo-fullscreen');
+                updateMaxButtonUI();
+            } else {
+                const target = document.documentElement;
+                if (target.requestFullscreen) {
+                    target.requestFullscreen().then(() => {
+                        updateMaxButtonUI();
+                    }).catch(() => {
+                        document.body.classList.add('pseudo-fullscreen');
+                        updateMaxButtonUI();
+                    });
+                } else {
+                    document.body.classList.add('pseudo-fullscreen');
+                    updateMaxButtonUI();
+                }
+            }
+        }
+
+        document.addEventListener('fullscreenchange', updateMaxButtonUI);
 
         function formatTimeOfDay(timestampMs) {
             return new Date(timestampMs).toLocaleTimeString('en-AU', { hour12: false });
@@ -694,6 +880,7 @@
                     }
 
                     renderInitialCards();
+                    updateMaxButtonUI();
                     return;
                 } catch (e) {
                     console.error("Failed to restore saved race state", e);
@@ -714,6 +901,7 @@
                 });
             }
             renderInitialCards();
+            updateMaxButtonUI();
         }
 
         function renderInitialCards() {
@@ -937,49 +1125,49 @@
         }
 
         function promptStopRace() {
-            if (!confirm("Stop active race?")) return;
+            showCustomConfirm("Stop active race?", () => {
+                clearInterval(masterInterval);
+                masterInterval = null;
+                raceState = 'STOPPED';
 
-            clearInterval(masterInterval);
-            masterInterval = null;
-            raceState = 'STOPPED';
+                document.getElementById('master-start-btn').style.display = 'none';
+                document.getElementById('master-stop-btn').style.display = 'none';
+                document.getElementById('master-reset-btn').style.display = 'inline-block';
 
-            document.getElementById('master-start-btn').style.display = 'none';
-            document.getElementById('master-stop-btn').style.display = 'none';
-            document.getElementById('master-reset-btn').style.display = 'inline-block';
-
-            athletes.forEach(a => updateCardUI(a.id));
-            saveRaceState();
+                athletes.forEach(a => updateCardUI(a.id));
+                saveRaceState();
+            });
         }
 
         function resetRace() {
-            if (!confirm("Reset race data?")) return;
+            showCustomConfirm("Reset race data?", () => {
+                localStorage.removeItem('wac_race_state');
+                clearInterval(masterInterval);
+                masterInterval = null;
+                raceState = 'READY';
+                masterElapsedTime = 0;
+                raceStartTimestamp = null;
 
-            localStorage.removeItem('wac_race_state');
-            clearInterval(masterInterval);
-            masterInterval = null;
-            raceState = 'READY';
-            masterElapsedTime = 0;
-            raceStartTimestamp = null;
+                document.getElementById('setup-bar').style.opacity = "1";
+                document.getElementById('setup-bar').style.pointerEvents = "auto";
 
-            document.getElementById('setup-bar').style.opacity = "1";
-            document.getElementById('setup-bar').style.pointerEvents = "auto";
+                document.getElementById('master-start-btn').style.display = 'inline-block';
+                document.getElementById('master-stop-btn').style.display = 'none';
+                document.getElementById('master-reset-btn').style.display = 'none';
+                document.getElementById('export-csv-btn').setAttribute('disabled', 'true');
 
-            document.getElementById('master-start-btn').style.display = 'inline-block';
-            document.getElementById('master-stop-btn').style.display = 'none';
-            document.getElementById('master-reset-btn').style.display = 'none';
-            document.getElementById('export-csv-btn').setAttribute('disabled', 'true');
+                athletes.forEach(a => {
+                    a.name = initialNames[a.id];
+                    a.lapsRemaining = a.totalLaps;
+                    a.lapHistory = [];
+                    a.redoStack = [];
+                    a.lastLapTimestamp = 0;
+                    a.finishTimeOfDay = "";
+                });
 
-            athletes.forEach(a => {
-                a.name = initialNames[a.id];
-                a.lapsRemaining = a.totalLaps;
-                a.lapHistory = [];
-                a.redoStack = [];
-                a.lastLapTimestamp = 0;
-                a.finishTimeOfDay = "";
+                renderInitialCards();
+                document.getElementById('master-timer').textContent = "0:00:00.0";
             });
-
-            renderInitialCards();
-            document.getElementById('master-timer').textContent = "0:00:00.0";
         }
 
         function exportToCSV() {
